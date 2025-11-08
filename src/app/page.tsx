@@ -1,11 +1,19 @@
-
-import Revenue from "src/features/revenue/revenue";
+import Hero from "../sections/Hero";
+import Problem from "../sections/Problem";
+import Guide from "../sections/Guide";
+import AboutSavedSkin from "../sections/AboutSavedSkin";
+import Shop from "../sections/Shop";
+import Testimony from "../sections/Testimony";
 
 export default function RevenuePage() {
- 
   return (
-  
-     <Revenue />
-
+    <>
+      <Hero />
+      <Problem />
+      <Guide />
+      <AboutSavedSkin />
+      <Shop />
+      <Testimony />
+    </>
   );
 }

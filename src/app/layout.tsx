@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { QueryClientWrapper } from "src/common/lib/react-query";
+import Header from "../components/Header";
+
 
 const degular = localFont({
   src: [
@@ -85,6 +87,20 @@ export const metadata: Metadata = {
   description: "Revenue tracking dashboard",
 };
 
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["700"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
 export default function RootLayout({
   children,
 }: {
@@ -92,8 +108,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${degular.variable} font-degular `}>
-        <QueryClientWrapper>{children}</QueryClientWrapper>
+      <head>
+        {/* Material Symbols for icons used in Hero */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+        />
+      </head>
+      <body
+        className={`${degular.variable} ${manrope.variable} ${playfair.variable} font-degular`}
+      >
+       <Header />
+       {children}
       </body>
     </html>
   );
